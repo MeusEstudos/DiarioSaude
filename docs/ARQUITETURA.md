@@ -1,5 +1,7 @@
 # Fase 1: Análise técnica e arquitetura
 
+> **Atualização:** o app passou a usar um único modelo de IA (Whisper Base), com escuta contínua sem toque, e o LLM opcional via WebLLM foi removido. Veja [VOZ-E-CHECK-DIARIO.md](VOZ-E-CHECK-DIARIO.md). Este documento fica como registro da análise original.
+
 > Diário de Saúde: PWA mobile-first, 100% offline após instalado, com voz e IA rodando no aparelho.
 > Números de tamanho e memória são aproximados (versões de dez/2026) e devem ser confirmados no benchmark da Fase 2 com áudios reais.
 

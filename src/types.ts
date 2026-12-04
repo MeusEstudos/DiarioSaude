@@ -60,3 +60,30 @@ export interface Setting {
   key: string;
   value: unknown;
 }
+
+/**
+ * Condição que a pessoa quer acompanhar dia a dia (ex.: herpes, candidíase).
+ * Cada condição ganha um "check" diário de sim/não.
+ */
+export interface Condition {
+  id: string;
+  /** Nome para exibição, ex.: "candidíase". */
+  label: string;
+  /** Chave normalizada (sem acento, minúscula), ex.: "candidiase". */
+  key: string;
+  /** Formas de falar a condição, já normalizadas (usadas para entender a voz). */
+  aliases: string[];
+  createdAt: number;
+  active: boolean;
+}
+
+/** Resposta do check diário: "hoje teve a condição?". Um por condição por dia. */
+export interface DailyCheck {
+  id: string; // `${conditionId}|${day}`
+  conditionId: string;
+  day: string; // AAAA-MM-DD
+  occurred: boolean;
+  /** 'manual' = a pessoa marcou; 'voz' = o app entendeu de uma fala (pode ser corrigido). */
+  source: 'manual' | 'voz';
+  updatedAt: number;
+}

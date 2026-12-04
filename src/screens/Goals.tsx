@@ -3,6 +3,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db, uid } from '../db/db';
 import type { GoalKind } from '../types';
 import { display } from '../ai/extract';
+import { addCondition, setConditionActive } from '../db/checks';
+import { CONDITION_PRESETS } from '../analysis/conditions';
 
 const KINDS: { kind: GoalKind; title: string; unit?: string; placeholder?: string }[] = [
   { kind: 'perder_peso', title: 'Emagrecer', unit: 'kg (peso alvo)', placeholder: '70' },
@@ -21,6 +23,15 @@ export default function Goals() {
   const [symptom, setSymptom] = useState('dor de cabeca');
   const [title, setTitle] = useState('');
   const def = KINDS.find((k) => k.kind === kind)!;
+  const conditions = useLiveQuery(() => db.conditions.orderBy('createdAt').toArray(), []);
+  const [newCond, setNewCond] = useState('');
+  const activeKeys = new Set(conditions?.filter((c) => c.active).map((c) => c.label));
+
+  async function addCond(label: string) {
+    if (!label.trim()) return;
+    await addCondition(label);
+    setNewCond('');
+  }
 
   async function add(e: React.FormEvent) {
     e.preventDefault();
@@ -33,6 +44,8 @@ export default function Goals() {
       createdAt: Date.now(),
       status: 'ativo',
     });
+    // Reduzir um sintoma = acompanhar dia a dia: já entra no check diário.
+    if (kind === 'reduzir_sintoma') await addCondition(display(symptom));
     setTarget('');
     setTitle('');
   }
@@ -43,6 +56,46 @@ export default function Goals() {
         <h1>Objetivos</h1>
         <p className="muted">O app acompanha seus registros e sugere ajustes na aba Insights.</p>
       </header>
+
+      <section className="card">
+        <h2>O que eu monitoro</h2>
+        <p className="muted small">
+          Cada item ganha um check diário (teve ou não teve hoje?). O app cruza as respostas com sua alimentação e rotina para mostrar o que costuma vir
+          antes. Você também pode só falar: "a herpes voltou" ou "hoje não tive candidíase".
+        </p>
+        <ul className="checks">
+          {conditions?.map((c) => (
+            <li className="check-row" key={c.id}>
+              <span>
+                <strong>{c.label}</strong>
+                {!c.active && <small className="muted"> · pausado</small>}
+              </span>
+              <button className="link" onClick={() => setConditionActive(c.id, !c.active)}>
+                {c.active ? 'Parar de monitorar' : 'Retomar'}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="suggestions">
+          {CONDITION_PRESETS.filter((p) => !activeKeys.has(p.label)).map((p) => (
+            <button key={p.label} className="chip-btn" onClick={() => addCond(p.label)}>
+              + {p.label}
+            </button>
+          ))}
+        </div>
+        <form
+          className="text-entry"
+          onSubmit={(e) => {
+            e.preventDefault();
+            addCond(newCond);
+          }}
+        >
+          <input value={newCond} onChange={(e) => setNewCond(e.target.value)} placeholder="Outra condição (ex.: espinhas, coceira)" aria-label="Nova condição" />
+          <button className="primary" type="submit" disabled={!newCond.trim()}>
+            Adicionar
+          </button>
+        </form>
+      </section>
 
       <form className="card form" onSubmit={add}>
         <label>
@@ -59,7 +112,7 @@ export default function Goals() {
           <label>
             Sintoma
             <select value={symptom} onChange={(e) => setSymptom(e.target.value)}>
-              {['dor de cabeca', 'enxaqueca', 'cansaco', 'dor de estomago', 'mal-estar gastrico', 'insonia', 'nausea', 'gripe'].map((s) => (
+              {['dor de cabeca', 'enxaqueca', 'herpes', 'candidiase', 'cansaco', 'dor de estomago', 'mal-estar gastrico', 'insonia', 'nausea', 'gripe'].map((s) => (
                 <option key={s} value={s}>
                   {display(s)}
                 </option>

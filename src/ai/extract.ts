@@ -1,9 +1,8 @@
 import type { Extraction } from '../types';
 
 /**
- * Extrator por regras (PT-BR). É a camada 1 da IA híbrida: instantâneo, sem
- * download, funciona em qualquer celular. O LLM local (camada 2), quando
- * disponível, refina o resultado; se falhar, este resultado é usado.
+ * Extrator por regras (PT-BR): instantâneo, sem download, funciona em qualquer
+ * celular. Transforma o texto transcrito pelo Whisper em dados estruturados.
  */
 
 export const normalize = (s: string) =>
@@ -30,6 +29,10 @@ const SYMPTOMS: Record<string, string[]> = {
   gripe: ['gripe', 'gripado', 'gripada', 'resfriado', 'resfriada', 'coriza', 'nariz entupido'],
   tontura: ['tontura', 'tonto', 'tonta'],
   'dor de garganta': ['dor de garganta', 'garganta doendo', 'garganta inflamada'],
+  herpes: ['herpes', 'bolha no labio', 'bolhinha no labio', 'ferida no labio'],
+  candidiase: ['candidiase', 'candida', 'coceira intima', 'monilia'],
+  afta: ['afta', 'aftas'],
+  'crise de alergia': ['crise de alergia', 'alergia', 'urticaria', 'rinite'],
 };
 
 const MOODS: Record<string, string[]> = {
@@ -67,7 +70,7 @@ const FOODS: Record<string, string[]> = {
   embutidos: ['presunto', 'salame', 'mortadela', 'salsicha', 'linguica', 'bacon'],
   frutas: ['fruta', 'banana', 'maca', 'laranja', 'mamao', 'morango', 'abacaxi', 'melancia', 'uva', 'manga'],
   verduras: ['salada', 'verdura', 'legume', 'alface', 'brocolis', 'cenoura', 'tomate', 'couve'],
-  'arroz e feijao': ['arroz', 'feijao'],
+  'arroz e feijao': ['arroz', 'feijao', 'feijoada'],
   carne: ['carne', 'bife', 'frango', 'peixe', 'porco'],
   ovos: ['ovo', 'ovos', 'omelete'],
   'comida apimentada': ['pimenta', 'apimentado', 'apimentada'],
@@ -86,12 +89,12 @@ function toNumber(raw: string): number | undefined {
   return Number.isFinite(n) ? n : undefined;
 }
 
-function hasTerm(text: string, term: string) {
+export function hasTerm(text: string, term: string) {
   return new RegExp(`(^|[^a-z])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`).test(text);
 }
 
 /** Verifica se o termo aparece negado logo antes ("não tive dor de cabeça", "sem dor"). */
-function isNegated(text: string, term: string) {
+export function isNegated(text: string, term: string) {
   return new RegExp(`(nao|nem|sem|nenhum|nenhuma)( \\w+){0,2} ${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(text);
 }
 
@@ -204,5 +207,6 @@ const DISPLAY: Record<string, string> = {
   'dor de estomago': 'dor de estômago', 'mal-estar gastrico': 'mal-estar gástrico', 'prisao de ventre': 'prisão de ventre',
   insonia: 'insônia', musculacao: 'musculação', natacao: 'natação', meditacao: 'meditação', danca: 'dança',
   laticinios: 'laticínios', gluten: 'glúten', 'arroz e feijao': 'arroz e feijão',
+  candidiase: 'candidíase', 'crise de alergia': 'crise de alergia',
 };
 export const display = (key: string) => DISPLAY[key] ?? key;
