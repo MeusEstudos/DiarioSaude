@@ -110,6 +110,6 @@ export function evaluateGoal(goal: Goal, all: Entry[], now = Date.now()): GoalSt
       return { ...base, trend: trendOf(cur, prev, false), summary: `${cur} dia(s) com ${display(sym)} nos últimos 7 (antes: ${prev}).` };
     }
     default:
-      return { ...base, trend: 'sem dados', summary: `${last7.length} registro(s) na semana.`, advice: ['Peça uma análise à IA local na aba Insights.'] };
+      return { ...base, trend: 'sem dados', summary: `${last7.length} registro(s) na semana.`, advice: ['Continue registrando: a aba Insights mostra os padrões que forem aparecendo.'] };
   }
 }

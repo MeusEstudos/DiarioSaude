@@ -31,3 +31,11 @@ describe('extractHeuristic', () => {
     expect(f).toEqual(expect.arrayContaining(['sleep:pouco', 'food:alcool', 'symptom:enxaqueca']));
   });
 });
+
+describe('condições monitoradas no extrator', () => {
+  it('reconhece herpes e candidíase como sintomas', () => {
+    expect(extractHeuristic('Apareceu herpes no lábio').symptoms.map((s) => s.name)).toEqual(['herpes']);
+    expect(extractHeuristic('a cândida voltou').symptoms.map((s) => s.name)).toEqual(['candidiase']);
+    expect(extractHeuristic('não tive candidíase').symptoms).toEqual([]);
+  });
+});

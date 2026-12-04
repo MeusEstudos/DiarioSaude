@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db/db';
 import { setupPWA } from './pwa';
 import { useModels } from './useModels';
+import { useHandsFree } from './voice/useHandsFree';
 import Setup from './screens/Setup';
 import Today from './screens/Today';
 import History from './screens/History';
@@ -15,6 +16,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('hoje');
   const [update, setUpdate] = useState<null | (() => void)>(null);
   const models = useModels(setupDone === true);
+  const hf = useHandsFree(models, setupDone === true);
 
   useEffect(() => setupPWA((fn) => setUpdate(() => fn)), []);
 
@@ -28,11 +30,16 @@ export default function App() {
           Nova versão disponível. <button onClick={update}>Atualizar</button>
         </div>
       )}
+      {tab !== 'hoje' && hf.state === 'ouvindo' && (
+        <div className="banner subtle" role="status">
+          🎙 Escuta automática ligada. <button onClick={() => hf.setEnabled(false)}>Pausar</button>
+        </div>
+      )}
       {!navigator.onLine && <div className="banner subtle">Modo offline: tudo continua funcionando.</div>}
       <main className="content">
-        {tab === 'hoje' && <Today models={models} />}
+        {tab === 'hoje' && <Today models={models} hf={hf} onManageConditions={() => setTab('objetivos')} />}
         {tab === 'historico' && <History />}
-        {tab === 'insights' && <Insights models={models} />}
+        {tab === 'insights' && <Insights />}
         {tab === 'objetivos' && <Goals />}
       </main>
       <BottomNav tab={tab} onChange={setTab} />

@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: 'Diário de Saúde',
         short_name: 'Saúde',
-        description: 'Registro diário de saúde por voz, 100% offline e privado.',
+        description: 'Diário de saúde por voz, sem toque, 100% offline e privado.',
         lang: 'pt-BR',
         start_url: base,
         scope: base,
@@ -39,14 +39,14 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 32 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
-        // Pesos dos modelos NÃO passam pelo Service Worker: Transformers.js e WebLLM
-        // já os guardam no Cache API com chaves próprias. Cachear aqui duplicaria GBs.
+        // Pesos do Whisper NÃO passam pelo Service Worker: o Transformers.js
+        // já os guarda no Cache API ("transformers-cache"). Cachear aqui duplicaria o download.
       },
       devOptions: { enabled: false },
     }),
   ],
   worker: { format: 'es' },
-  optimizeDeps: { exclude: ['@huggingface/transformers', '@mlc-ai/web-llm'] },
+  optimizeDeps: { exclude: ['@huggingface/transformers'] },
   build: { target: 'es2022', chunkSizeWarningLimit: 7000 },
   test: { environment: 'node', setupFiles: ['fake-indexeddb/auto'] },
 });

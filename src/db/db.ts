@@ -1,5 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Entry, Goal, Photo, Setting } from '../types';
+import type { Condition, DailyCheck, Entry, Goal, Photo, Setting } from '../types';
 
 /**
  * Banco local (IndexedDB via Dexie). Nada sai do dispositivo.
@@ -7,12 +7,15 @@ import type { Entry, Goal, Photo, Setting } from '../types';
  * Índices:
  *  - entries: por dia e por fator (multiEntry *factors) para as correlações.
  *  - photos: blobs (imagem + miniatura) ligados ao registro e ao dia.
+ *  - conditions / checks: condições monitoradas e o check diário de cada uma.
  */
 export class HealthDB extends Dexie {
   entries!: EntityTable<Entry, 'id'>;
   photos!: EntityTable<Photo, 'id'>;
   goals!: EntityTable<Goal, 'id'>;
   settings!: EntityTable<Setting, 'key'>;
+  conditions!: EntityTable<Condition, 'id'>;
+  checks!: EntityTable<DailyCheck, 'id'>;
 
   constructor(name = 'saude') {
     super(name);
@@ -21,6 +24,11 @@ export class HealthDB extends Dexie {
       photos: 'id, entryId, day, createdAt',
       goals: 'id, status, createdAt',
       settings: 'key',
+    });
+    // v2: condições monitoradas e check diário (sim/não) de cada uma.
+    this.version(2).stores({
+      conditions: 'id, key, createdAt',
+      checks: 'id, conditionId, day, [conditionId+day]',
     });
   }
 }
@@ -60,8 +68,13 @@ export async function storageEstimate() {
 
 /** Exporta tudo (sem fotos) em JSON para backup manual. */
 export async function exportJSON(): Promise<Blob> {
-  const [entries, goals] = await Promise.all([db.entries.toArray(), db.goals.toArray()]);
-  return new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), entries, goals }, null, 2)], {
+  const [entries, goals, conditions, checks] = await Promise.all([
+    db.entries.toArray(),
+    db.goals.toArray(),
+    db.conditions.toArray(),
+    db.checks.toArray(),
+  ]);
+  return new Blob([JSON.stringify({ version: 2, exportedAt: new Date().toISOString(), entries, goals, conditions, checks }, null, 2)], {
     type: 'application/json',
   });
 }

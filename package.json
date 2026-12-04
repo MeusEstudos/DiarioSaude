@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "PWA offline-first de registro di\u00e1rio de sa\u00fade por voz, com IA local (Whisper + WebLLM).",
+  "description": "PWA offline-first de diário de saúde por voz sem toque, com um único modelo local (Whisper Base) e check diário de condições.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -13,7 +13,6 @@
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
-    "@mlc-ai/web-llm": "^0.2.89",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
     "react": "^19.3.1",
