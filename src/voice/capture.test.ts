@@ -1,3 +1,4 @@
+// Testes da captura: o que vira registro, o que é descartado e os checks preenchidos pela voz.
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db, dayKey } from '../db/db';
 import { addCondition, checkId, setCheck } from '../db/checks';

@@ -14,7 +14,7 @@ export type EntrySource = 'voz' | 'texto';
 
 export interface Entry {
   id: string;
-  createdAt: number; // epoch ms
+  createdAt: number; // data e hora em milissegundos desde 1970 (Date.now())
   day: string; // AAAA-MM-DD no fuso local (índice para análises por dia)
   source: EntrySource;
   transcript: string;
@@ -86,4 +86,48 @@ export interface DailyCheck {
   /** 'manual' = a pessoa marcou; 'voz' = o app entendeu de uma fala (pode ser corrigido). */
   source: 'manual' | 'voz';
   updatedAt: number;
+}
+
+/** Área de hábito de uma referência/diretriz. */
+export type GuidelineCategory = 'alimentacao' | 'atividade' | 'sono' | 'hidratacao' | 'bem-estar' | 'outro';
+
+/** Medida numérica de um registro que uma diretriz pode checar. */
+export type GuidelineMetric = 'sono_horas' | 'agua_litros' | 'atividade_minutos';
+
+/**
+ * Referência de hábito saudável (base de conhecimento local).
+ * Quando um registro "bate" com o gatilho, o app mostra a orientação.
+ * Tudo fica no aparelho; a pessoa pode criar, editar, importar e exportar.
+ */
+export interface Guideline {
+  id: string;
+  title: string;
+  category: GuidelineCategory;
+  /** Gatilho: basta UM fator OU UM termo (ou a métrica) para disparar. */
+  trigger: {
+    /** Fatores do extrator, ex.: "food:doce", "activity:corrida", "symptom:febre". */
+    factors?: string[];
+    /** Palavras/frases livres procuradas no relato (sem acento, minúsculas), ex.: "refrigerante". */
+    terms?: string[];
+    /** Fatores que precisam aparecer JUNTOS no mesmo registro, ex.: ["symptom:febre", "activity:corrida"]. */
+    allFactors?: string[];
+    /** Só dispara se o registro foi feito a partir desta hora (0–23), ex.: café depois das 15h. */
+    afterHour?: number;
+    /** Checagem numérica, ex.: sono_horas < 7. */
+    metric?: { name: GuidelineMetric; op: '<' | '>'; value: number };
+  };
+  /** Só dispara quando o hábito aparece em MAIS de N dias nos últimos 7 (evita bronca por um deslize). */
+  maxDaysPerWeek?: number;
+  /** Se preenchido, só vale quando a pessoa tem um desses objetivos ativos. Vazio = vale sempre. */
+  goalKinds?: GoalKind[];
+  /** Por que o hábito registrado não combina com a referência. */
+  why: string;
+  /** O que fazer no lugar (orientação prática). */
+  advice: string;
+  /** De onde veio a informação (guia, profissional, artigo, anotação pessoal). */
+  source?: string;
+  /** 'base' = veio com o app; 'usuario' = criada no app; 'importada' = veio de arquivo/texto colado. */
+  origin: 'base' | 'usuario' | 'importada';
+  active: boolean;
+  createdAt: number;
 }

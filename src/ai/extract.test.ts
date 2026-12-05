@@ -1,3 +1,4 @@
+// Testes do extrator por regras: frases em português -> dados estruturados.
 import { describe, expect, it } from 'vitest';
 import { extractHeuristic, toFactors } from './extract';
 

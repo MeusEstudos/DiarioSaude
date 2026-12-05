@@ -1,3 +1,4 @@
+// Tela Histórico: registros agrupados por dia e botão de exportar o backup em JSON.
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, exportJSON } from '../db/db';
 import EntryCard from '../components/EntryCard';

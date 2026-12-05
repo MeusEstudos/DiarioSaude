@@ -1,3 +1,4 @@
+// Barra de progresso acessível (0 a 1), usada no download do modelo e nos objetivos.
 export default function ProgressBar({ value, label }: { value: number; label: string }) {
   const pct = Math.round(Math.max(0, Math.min(1, value)) * 100);
   return (
