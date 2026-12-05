@@ -160,3 +160,8 @@ textarea { font: inherit; color: inherit; background: var(--bg); border: 1px sol
 .switch { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--muted); flex-shrink: 0; }
 .switch input { width: auto; }
 .link.danger { color: var(--danger); }
+
+.data-location summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.data-location summary::-webkit-details-marker { display: none; }
+.data-location[open] summary { margin-bottom: 8px; }
+.data-location ul { margin: 0; }
