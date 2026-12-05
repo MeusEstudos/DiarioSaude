@@ -3,7 +3,7 @@
  *
  * Mantém um "piso de ruído" adaptativo: quando a energia de um trecho de 30 ms
  * fica bem acima do ruído do ambiente por alguns trechos seguidos, começa um
- * segmento de fala; ele termina depois de um silêncio contínuo (hangover).
+ * segmento de fala; ele termina depois de um silêncio contínuo (tempo de espera após a fala, "hangover").
  * Só os segmentos de fala vão para o Whisper: o resto do áudio é descartado
  * na hora e nunca é gravado.
  */

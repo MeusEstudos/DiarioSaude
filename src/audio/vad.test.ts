@@ -19,7 +19,7 @@ describe('EnergyVad', () => {
     expect(segs).toHaveLength(1);
     const sec = segs[0].length / SR;
     expect(sec).toBeGreaterThan(1.5);
-    expect(sec).toBeLessThan(3.2); // fala + pre-roll + hangover
+    expect(sec).toBeLessThan(3.2); // fala + trecho guardado antes da fala + espera de silêncio no fim
   });
 
   it('ignora ruído curto (clique, batida)', () => {

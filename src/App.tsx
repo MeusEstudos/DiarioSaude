@@ -9,6 +9,8 @@ import Today from './screens/Today';
 import History from './screens/History';
 import Insights from './screens/Insights';
 import Goals from './screens/Goals';
+import Guide from './screens/Guide';
+import { ensureSeedGuidelines } from './db/guidelines';
 import BottomNav, { type Tab } from './components/BottomNav';
 
 export default function App() {
@@ -19,6 +21,10 @@ export default function App() {
   const hf = useHandsFree(models, setupDone === true);
 
   useEffect(() => setupPWA((fn) => setUpdate(() => fn)), []);
+  // Coloca/atualiza as referências de base da aba Guia (só grava se a versão mudou).
+  useEffect(() => {
+    ensureSeedGuidelines();
+  }, []);
 
   if (setupDone === undefined) return <div className="splash" aria-busy="true" />;
   if (!setupDone) return <Setup models={models} />;
@@ -37,10 +43,11 @@ export default function App() {
       )}
       {!navigator.onLine && <div className="banner subtle">Modo offline: tudo continua funcionando.</div>}
       <main className="content">
-        {tab === 'hoje' && <Today models={models} hf={hf} onManageConditions={() => setTab('objetivos')} />}
+        {tab === 'hoje' && <Today models={models} hf={hf} onManageConditions={() => setTab('objetivos')} onOpenGuide={() => setTab('guia')} />}
         {tab === 'historico' && <History />}
         {tab === 'insights' && <Insights />}
         {tab === 'objetivos' && <Goals />}
+        {tab === 'guia' && <Guide />}
       </main>
       <BottomNav tab={tab} onChange={setTab} />
     </div>

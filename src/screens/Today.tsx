@@ -7,11 +7,22 @@ import EntryCard from '../components/EntryCard';
 import ListeningBar from '../components/ListeningBar';
 import DailyChecks from '../components/DailyChecks';
 import Nudges from '../components/Nudges';
+import Guidance from '../components/Guidance';
 import type { ModelsState } from '../useModels';
 import type { HandsFree } from '../voice/useHandsFree';
 import type { Photo } from '../types';
 
-export default function Today({ models, hf, onManageConditions }: { models: ModelsState; hf: HandsFree; onManageConditions: () => void }) {
+export default function Today({
+  models,
+  hf,
+  onManageConditions,
+  onOpenGuide,
+}: {
+  models: ModelsState;
+  hf: HandsFree;
+  onManageConditions: () => void;
+  onOpenGuide: () => void;
+}) {
   const today = dayKey();
   const entries = useLiveQuery(() => db.entries.where('day').equals(today).reverse().sortBy('createdAt'), [today]);
   const conditions = useLiveQuery(async () => (await db.conditions.orderBy('createdAt').toArray()).filter((c) => c.active), []);
@@ -45,6 +56,7 @@ export default function Today({ models, hf, onManageConditions }: { models: Mode
 
       <ListeningBar hf={hf} models={models} />
 
+      <Guidance onOpenGuide={onOpenGuide} />
       {conditions && <Nudges conditions={conditions} />}
       {conditions && <DailyChecks conditions={conditions} onManage={onManageConditions} />}
 

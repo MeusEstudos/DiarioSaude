@@ -5,6 +5,7 @@ import type { GoalKind } from '../types';
 import { display } from '../ai/extract';
 import { addCondition, setConditionActive } from '../db/checks';
 import { CONDITION_PRESETS } from '../analysis/conditions';
+import ProfileForm from '../components/ProfileForm';
 
 const KINDS: { kind: GoalKind; title: string; unit?: string; placeholder?: string }[] = [
   { kind: 'perder_peso', title: 'Emagrecer', unit: 'kg (peso alvo)', placeholder: '70' },
@@ -56,6 +57,8 @@ export default function Goals() {
         <h1>Objetivos</h1>
         <p className="muted">O app acompanha seus registros e sugere ajustes na aba Insights.</p>
       </header>
+
+      <ProfileForm />
 
       <section className="card">
         <h2>O que eu monitoro</h2>

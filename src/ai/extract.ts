@@ -74,6 +74,7 @@ const FOODS: Record<string, string[]> = {
   carne: ['carne', 'bife', 'frango', 'peixe', 'porco'],
   ovos: ['ovo', 'ovos', 'omelete'],
   'comida apimentada': ['pimenta', 'apimentado', 'apimentada'],
+  oleaginosas: ['castanha', 'castanhas', 'amendoim', 'pasta de amendoim', 'nozes', 'amendoa', 'amendoas', 'sementes', 'mix de castanhas', 'pacoca'],
 };
 
 const NUM_WORDS: Record<string, number> = {
@@ -206,7 +207,7 @@ const DISPLAY: Record<string, string> = {
   cafe: 'café', alcool: 'álcool', 'dor de cabeca': 'dor de cabeça', cansaco: 'cansaço', nausea: 'náusea',
   'dor de estomago': 'dor de estômago', 'mal-estar gastrico': 'mal-estar gástrico', 'prisao de ventre': 'prisão de ventre',
   insonia: 'insônia', musculacao: 'musculação', natacao: 'natação', meditacao: 'meditação', danca: 'dança',
-  laticinios: 'laticínios', gluten: 'glúten', 'arroz e feijao': 'arroz e feijão',
+  laticinios: 'laticínios', gluten: 'glúten', 'arroz e feijao': 'arroz e feijão', oleaginosas: 'castanhas/amendoim',
   candidiase: 'candidíase', 'crise de alergia': 'crise de alergia',
 };
 export const display = (key: string) => DISPLAY[key] ?? key;

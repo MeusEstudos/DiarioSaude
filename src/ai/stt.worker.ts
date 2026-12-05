@@ -48,7 +48,7 @@ async function load(model: string, device: 'webgpu' | 'wasm') {
     post({ type: 'ready', device });
   } catch (e) {
     if (device === 'webgpu') {
-      asr = await create('wasm'); // fallback automático
+      asr = await create('wasm'); // sem WebGPU: cai automaticamente para WebAssembly (mais lento, funciona em todo lugar)
       post({ type: 'ready', device: 'wasm' });
     } else throw e;
   }
