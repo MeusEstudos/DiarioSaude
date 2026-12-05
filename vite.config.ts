@@ -13,7 +13,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false, // registramos manualmente em src/pwa.ts
-      includeAssets: ['icons/*.svg'],
+      includeAssets: ['icons/*.svg', 'icons/*.png'],
       manifest: {
         name: 'Diário de Saúde',
         short_name: 'Saúde',
@@ -28,7 +28,13 @@ export default defineConfig({
         icons: [
           { src: 'icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
           { src: 'icons/maskable.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' },
+          // PNGs para aparelhos que não usam SVG no ícone instalado (ex.: alguns Android antigos).
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
+        // Imagem mostrada na tela de instalação do PWA (Chrome/Android).
+        screenshots: [{ src: 'thumbnail.png', sizes: '1280x640', type: 'image/png', form_factor: 'wide', label: 'Diário de Saúde' }],
       },
       workbox: {
         // App shell (HTML/JS/CSS/ícones) entra no precache: abre offline desde a 1ª visita.

@@ -1,5 +1,7 @@
 # saude
 
+![Diário de Saúde: fale do seu dia, o app registra, cruza os dados e orienta hábitos mais saudáveis](public/thumbnail.png)
+
 Aplicativo que acompanha os registros diários da pessoa para manter seus objetivos alinhados.
 
 **Diário de Saúde** é um PWA mobile-first que funciona **100% offline** depois de instalado. Com o app aberto, a pessoa só fala naturalmente, sem tocar em nada; a voz é transcrita no próprio aparelho por um único modelo aberto (Whisper Base), vira dados estruturados (comida, sintomas, humor, sono, atividades) e fica guardada só no dispositivo (IndexedDB). Cada condição monitorada (ex.: herpes, candidíase) tem um check diário de sim/não, cruzado com a alimentação e a rotina; quando faltam registros, o app explica por que a constância melhora as orientações.
@@ -25,6 +27,9 @@ npm run preview   # testa o build (o Service Worker só funciona no build)
 O microfone e o Service Worker exigem HTTPS ou `localhost`. Para testar no celular na mesma rede, use `npm run build && npx vite preview --host` atrás de um túnel HTTPS.
 
 ## Publicação
+
+A imagem de pré-visualização (`public/thumbnail.png`, 1280×640) aparece no topo deste README, ao compartilhar o link do app (tags `og:image` no `index.html`) e na tela de instalação do PWA. Para usá-la também como prévia do repositório no GitHub, envie o mesmo arquivo em **Settings → General → Social preview**.
+
 
 O workflow `.github/workflows/deploy.yml` publica no GitHub Pages a cada push na `main`. Ative em **Settings → Pages → Source: GitHub Actions**. O caminho base é ajustado automaticamente para `/<nome-do-repositório>/`.
 
