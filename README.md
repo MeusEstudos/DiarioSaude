@@ -6,6 +6,11 @@ Aplicativo que acompanha os registros diários da pessoa para manter seus objeti
 
 **Abrir o app:** https://meusestudos.github.io/DiarioSaude/
 
+> [!IMPORTANT]
+> **🔒 Onde os dados cadastrados são salvos:** só no navegador do aparelho onde você usa o app, num banco **IndexedDB** chamado `saude`. **Não existe servidor nem nuvem:** nada é enviado para a internet, e o áudio nunca é gravado. Outro navegador ou outro celular não enxerga os mesmos dados, e limpar os dados do site, desinstalar o app ou usar aba anônima apaga tudo. Faça backup pelo botão de exportar na aba Histórico. Detalhes em [Onde ficam os seus dados](#onde-ficam-os-seus-dados).
+>
+> O app mostra esse mesmo aviso na tela inicial (configuração e aba Hoje).
+
 **Diário de Saúde** é um PWA mobile-first que funciona **100% offline** depois de instalado. Com o app aberto, a pessoa só fala naturalmente, sem tocar em nada; a voz é transcrita no próprio aparelho por um único modelo aberto (Whisper Base), vira dados estruturados (comida, sintomas, humor, sono, atividades) e fica guardada só no dispositivo (IndexedDB). Cada condição monitorada (ex.: herpes, candidíase) tem um check diário de sim/não, cruzado com a alimentação e a rotina; quando faltam registros, o app explica por que a constância melhora as orientações.
 
 - Voz sem toque e check diário: [docs/VOZ-E-CHECK-DIARIO.md](docs/VOZ-E-CHECK-DIARIO.md)

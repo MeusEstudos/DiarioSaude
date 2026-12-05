@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import ProgressBar from '../components/ProgressBar';
+import DataLocation from '../components/DataLocation';
 import { STT_MODEL, hasWebGPU } from '../ai/models';
 import { requestPersistentStorage, setSetting, storageEstimate } from '../db/db';
 import type { ModelsState } from '../useModels';
@@ -51,6 +52,8 @@ export default function Setup({ models }: { models: ModelsState }) {
         <h1>Seu diário de saúde, só seu</h1>
         <p>Com o app aberto, é só falar naturalmente: "almocei feijoada", "dormi mal", "a herpes voltou". Você não precisa tocar em nada.</p>
       </div>
+
+      <DataLocation />
 
       {step === 'inicio' && webgpu !== undefined && (
         <>

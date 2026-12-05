@@ -8,6 +8,7 @@ import ListeningBar from '../components/ListeningBar';
 import DailyChecks from '../components/DailyChecks';
 import Nudges from '../components/Nudges';
 import Guidance from '../components/Guidance';
+import DataLocation from '../components/DataLocation';
 import type { ModelsState } from '../useModels';
 import type { HandsFree } from '../voice/useHandsFree';
 import type { Photo } from '../types';
@@ -53,6 +54,8 @@ export default function Today({
         <h1>{new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</h1>
         <p className="muted">{entries?.length ?? 0} registro(s) hoje</p>
       </header>
+
+      <DataLocation />
 
       <ListeningBar hf={hf} models={models} />
 
