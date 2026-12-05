@@ -1,8 +1,10 @@
-# saude
+# DiarioSaude
 
 ![Diário de Saúde: fale do seu dia, o app registra, cruza os dados e orienta hábitos mais saudáveis](public/thumbnail.png)
 
 Aplicativo que acompanha os registros diários da pessoa para manter seus objetivos alinhados.
+
+**Abrir o app:** https://meusestudos.github.io/DiarioSaude/
 
 **Diário de Saúde** é um PWA mobile-first que funciona **100% offline** depois de instalado. Com o app aberto, a pessoa só fala naturalmente, sem tocar em nada; a voz é transcrita no próprio aparelho por um único modelo aberto (Whisper Base), vira dados estruturados (comida, sintomas, humor, sono, atividades) e fica guardada só no dispositivo (IndexedDB). Cada condição monitorada (ex.: herpes, candidíase) tem um check diário de sim/não, cruzado com a alimentação e a rotina; quando faltam registros, o app explica por que a constância melhora as orientações.
 
@@ -31,7 +33,7 @@ O microfone e o Service Worker exigem HTTPS ou `localhost`. Para testar no celul
 A imagem de pré-visualização (`public/thumbnail.png`, 1280×640) aparece no topo deste README, ao compartilhar o link do app (tags `og:image` no `index.html`) e na tela de instalação do PWA. Para usá-la também como prévia do repositório no GitHub, envie o mesmo arquivo em **Settings → General → Social preview**.
 
 
-O workflow `.github/workflows/deploy.yml` publica no GitHub Pages a cada push na `main`. Ative em **Settings → Pages → Source: GitHub Actions**. O caminho base é ajustado automaticamente para `/<nome-do-repositório>/`.
+O workflow `.github/workflows/deploy.yml` publica no GitHub Pages a cada push na `main`. Ative em **Settings → Pages → Source: GitHub Actions**. O caminho base é ajustado automaticamente para `/<nome-do-repositório>/` (hoje `/DiarioSaude/`, com D e S maiúsculos: o GitHub Pages diferencia maiúsculas de minúsculas no caminho).
 
 ## Estrutura
 
