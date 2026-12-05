@@ -70,6 +70,25 @@ describe('orientações', () => {
   });
 });
 
+describe('referências da pasta de saúde', () => {
+  it('refeição sem proteína orienta quem quer emagrecer', () => {
+    const g = byId('guia-proteina-refeicao');
+    expect(matchesTrigger(g, entry('almocei macarrão e salada'))).toBe(true);
+    expect(matchesTrigger(g, entry('almocei macarrão, salada e frango'))).toBe(false);
+    expect(guidanceFor([entry('almocei macarrão e salada')], [], seed, [], NOW).some((x) => x.guideline.id === g.id)).toBe(false);
+    expect(guidanceFor([entry('almocei macarrão e salada')], [], seed, [goal('perder_peso')], NOW).some((x) => x.guideline.id === g.id)).toBe(true);
+  });
+
+  it('herpes: só orienta quem acompanha a condição', () => {
+    const recent = [entry('comi castanhas', 2), entry('comi pasta de amendoim', 1)];
+    const today = entry('comi um chocolate');
+    const herpes = { id: 'c1', label: 'herpes', key: 'herpes', aliases: ['herpes'], createdAt: 0, active: true };
+    const find = (cs: (typeof herpes)[]) => guidanceFor([today], recent, seed, [], NOW, cs).find((x) => x.guideline.id === 'guia-herpes-arginina');
+    expect(find([])).toBeUndefined();
+    expect(find([herpes])?.condition?.key).toBe('herpes');
+  });
+});
+
 describe('importação', () => {
   it('lê blocos de texto e volta ao mesmo texto', () => {
     const txt = `## Evitar pão branco

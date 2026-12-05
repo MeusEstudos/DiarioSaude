@@ -54,7 +54,7 @@ Todos os registros do dia a dia ficam **só no navegador do aparelho onde você 
 | `conditions` | Condições acompanhadas no check diário (ex.: herpes, candidíase) | `src/db/checks.ts` |
 | `checks` | Resposta do check diário (teve/não teve), uma por condição por dia | `src/db/checks.ts` |
 | `guidelines` | Referências de hábitos da aba **Guia** (as que vêm com o app e as que você cria ou importa) | `src/db/guidelines.ts` |
-| `settings` | Preferências: `setupDone`, `voiceEnabled`, `sttDevice`, `nudgesDismissed`, `guidanceDismissed`, `guidelinesSeedVersion` | `src/db/db.ts` |
+| `settings` | Preferências: `setupDone`, `voiceEnabled`, `sttDevice`, `nudgesDismissed`, `guidanceDismissed`, `guidelinesSeedVersion`, e `perfil` (suas medidas: idade, altura, peso, % de gordura, cintura, quadril) | `src/db/db.ts`, `src/components/ProfileForm.tsx` |
 
 Outros lugares no navegador:
 

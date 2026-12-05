@@ -11,27 +11,29 @@ export default function Guidance({ onOpenGuide }: { onOpenGuide: () => void }) {
   const today = dayKey();
   const data = useLiveQuery(async () => {
     const since = dayKey(Date.now() - 7 * 86_400_000);
-    const [recent, guidelines, goals, dismissed] = await Promise.all([
+    const [recent, guidelines, goals, conditions, dismissed] = await Promise.all([
       db.entries.where('day').aboveOrEqual(since).toArray(),
       db.guidelines.toArray(),
       db.goals.toArray(),
+      db.conditions.toArray(),
       db.settings.get('guidanceDismissed'),
     ]);
-    return { recent, guidelines, goals, dismissed: (dismissed?.value as Record<string, string>) ?? {} };
+    return { recent, guidelines, goals, conditions, dismissed: (dismissed?.value as Record<string, string>) ?? {} };
   }, []);
   if (!data) return null;
 
   const todays = data.recent.filter((e) => e.day === today);
-  const items = guidanceFor(todays, data.recent, data.guidelines, data.goals).filter((g) => data.dismissed[g.guideline.id] !== today);
+  const items = guidanceFor(todays, data.recent, data.guidelines, data.goals, Date.now(), data.conditions).filter((g) => data.dismissed[g.guideline.id] !== today);
   if (!items.length) return null;
 
   return (
     <section aria-label="Orientações de hábitos">
-      {items.map(({ guideline: g, daysThisWeek, goal, entry }) => (
+      {items.map(({ guideline: g, daysThisWeek, goal, condition, entry }) => (
         <article key={g.id} className="card guidance" role="status">
           <p className="eyebrow">
             Orientação · {g.title}
             {goal && <> · objetivo “{goal.title}”</>}
+            {condition && <> · você acompanha {condition.label}</>}
           </p>
           {g.why && <p>{g.why}</p>}
           {daysThisWeek !== undefined && <p className="muted small">Apareceu em {daysThisWeek} dos últimos 7 dias.</p>}

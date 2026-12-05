@@ -14,6 +14,8 @@ import type { GoalKind, Guideline, GuidelineCategory, GuidelineMetric } from '..
  *    quando: pao branco, torrada, bisnaguinha
  *    fatores: food:gluten
  *    juntos: symptom:febre, activity:corrida
+ *    faltando: food:carne, food:ovos
+ *    condições: herpes
  *    depois das: 15
  *    medida: sono_horas < 7
  *    limite: 2 por semana
@@ -37,6 +39,8 @@ const KEYS: Record<string, string> = {
   quando: 'quando', termos: 'quando', palavras: 'quando',
   fatores: 'fatores',
   juntos: 'juntos',
+  faltando: 'faltando', 'sem nenhum': 'faltando',
+  condicoes: 'condicoes', condicao: 'condicoes',
   'depois das': 'depois', depois: 'depois', 'a partir das': 'depois',
   medida: 'medida', metrica: 'medida',
   limite: 'limite', frequencia: 'limite',
@@ -80,6 +84,7 @@ function parseJSON(text: string, makeId: () => string, now: number): ImportResul
         trigger: g.trigger ?? {},
         maxDaysPerWeek: g.maxDaysPerWeek,
         goalKinds: g.goalKinds?.filter((k) => GOALS.includes(k)),
+        conditionKeys: g.conditionKeys,
         why: g.why ?? '',
         advice: String(g.advice),
         source: g.source,
@@ -131,6 +136,7 @@ function parseBlocks(text: string, makeId: () => string, now: number): ImportRes
         terms: list(fields.quando).map(normalize),
         factors: list(fields.fatores),
         allFactors: list(fields.juntos).length ? list(fields.juntos) : undefined,
+        missingFactors: list(fields.faltando).length ? list(fields.faltando) : undefined,
         afterHour: after ? Number(after[0]) : undefined,
         metric:
           metric && METRICS.includes(metric[1] as GuidelineMetric)
@@ -139,6 +145,7 @@ function parseBlocks(text: string, makeId: () => string, now: number): ImportRes
       },
       maxDaysPerWeek: limit ? Number(limit[0]) : undefined,
       goalKinds: list(fields.objetivos).map(normalize).filter((k): k is GoalKind => GOALS.includes(k as GoalKind)),
+      conditionKeys: list(fields.condicoes).length ? list(fields.condicoes).map(normalize) : undefined,
       why: fields.porque ?? '',
       advice: fields.orientacao,
       source: fields.fonte,
@@ -157,10 +164,12 @@ export function toBlockText(g: Guideline): string {
   if (t.terms?.length) lines.push(`quando: ${t.terms.join(', ')}`);
   if (t.factors?.length) lines.push(`fatores: ${t.factors.join(', ')}`);
   if (t.allFactors?.length) lines.push(`juntos: ${t.allFactors.join(', ')}`);
+  if (t.missingFactors?.length) lines.push(`faltando: ${t.missingFactors.join(', ')}`);
   if (t.afterHour !== undefined) lines.push(`depois das: ${t.afterHour}`);
   if (t.metric) lines.push(`medida: ${t.metric.name} ${t.metric.op} ${t.metric.value}`);
   if (g.maxDaysPerWeek !== undefined) lines.push(`limite: ${g.maxDaysPerWeek} por semana`);
   if (g.goalKinds?.length) lines.push(`objetivos: ${g.goalKinds.join(', ')}`);
+  if (g.conditionKeys?.length) lines.push(`condições: ${g.conditionKeys.join(', ')}`);
   if (g.why) lines.push(`por que: ${g.why}`);
   lines.push(`orientação: ${g.advice}`);
   if (g.source) lines.push(`fonte: ${g.source}`);

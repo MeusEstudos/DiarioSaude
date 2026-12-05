@@ -83,8 +83,10 @@ export default function Guide() {
     e.preventDefault();
     if (!draft || !draft.title.trim() || !draft.advice.trim()) return;
     const old = draft.id ? all?.find((g) => g.id === draft.id) : undefined;
+    // Ao fazer "minha versão", herda da original o que o formulário não mostra.
+    const base = old ?? (replacing ? all?.find((g) => g.id === replacing) : undefined);
     const terms = draft.terms.split(/[,;]/).map((t) => normalize(t)).filter(Boolean);
-    if (!terms.length && !draft.factors.length && !old?.trigger.metric && !old?.trigger.allFactors?.length) {
+    if (!terms.length && !draft.factors.length && !base?.trigger.metric && !base?.trigger.allFactors?.length) {
       alert('Diga quando a orientação deve aparecer: escreva palavras ou escolha ao menos um item da lista.');
       return;
     }
@@ -94,8 +96,9 @@ export default function Guide() {
       createdAt: old?.createdAt,
       title: draft.title.trim(),
       category: draft.category,
-      // Mantém partes do gatilho que o formulário não edita (horário, medida, "juntos").
-      trigger: { ...old?.trigger, terms, factors: draft.factors },
+      // Mantém partes do gatilho que o formulário não edita (horário, medida, "juntos", "faltando").
+      trigger: { ...base?.trigger, terms, factors: draft.factors },
+      conditionKeys: base?.conditionKeys,
       maxDaysPerWeek: draft.limit.trim() ? Number(draft.limit) : undefined,
       goalKinds: draft.goalKinds,
       why: draft.why.trim(),

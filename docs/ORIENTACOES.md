@@ -40,14 +40,14 @@ orientação: Prefira pão integral, ovos ou tapioca com recheio de proteína.
 fonte: Minha nutricionista
 ```
 
-Campos opcionais extras: `juntos: symptom:febre, activity:corrida`, `depois das: 15`, `medida: sono_horas < 7` (medidas: `sono_horas`, `agua_litros`, `atividade_minutos`).
+Campos opcionais extras: `juntos: symptom:febre, activity:corrida`, `faltando: food:carne, food:ovos` (só dispara se nenhum aparecer), `condições: herpes` (só vale para quem acompanha a condição no check diário), `depois das: 15`, `medida: sono_horas < 7` (medidas: `sono_horas`, `agua_litros`, `atividade_minutos`).
 
 Categorias: `alimentacao`, `atividade`, `sono`, `hidratacao`, `bem-estar`, `outro`.
 Objetivos: `perder_peso`, `ganhar_massa`, `melhorar_sono`, `reduzir_sintoma`, `mais_atividade`, `beber_agua`, `livre`.
 
 ## Referências que vêm com o app
 
-Ficam em `src/guidance/seed.ts`, resumidas de fontes públicas: Guia Alimentar para a População Brasileira (2014), diretrizes de atividade física da OMS (2020), recomendações de sono para adultos (AASM/SRS, 2015) e declaração da OMS sobre álcool (2023). Para mudar essas referências numa nova versão do app, edite o arquivo e aumente `SEED_VERSION`: as de origem "base" são atualizadas e as suas ficam intactas.
+Ficam em `src/guidance/seed.ts`. Desde a versão 2 incluem as regras do Guia Prático de Alimentação Saudável da pasta de saúde (proteína em toda refeição, regra do prato, carboidrato moderado, fruta em vez de suco, bebidas, não compensar pulando refeição, lanches para levar na bolsa, nada "queima gordura" e cuidados para quem tem herpes), sem nenhum dado pessoal. As demais são resumidas de fontes públicas: Guia Alimentar para a População Brasileira (2014), diretrizes de atividade física da OMS (2020), recomendações de sono para adultos (AASM/SRS, 2015) e declaração da OMS sobre álcool (2023). Para mudar essas referências numa nova versão do app, edite o arquivo e aumente `SEED_VERSION`: as de origem "base" são atualizadas e as suas ficam intactas.
 
 ## Onde ficam
 

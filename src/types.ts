@@ -113,6 +113,8 @@ export interface Guideline {
     allFactors?: string[];
     /** Só dispara se o registro foi feito a partir desta hora (0–23), ex.: café depois das 15h. */
     afterHour?: number;
+    /** Só dispara se o registro NÃO tem nenhum destes fatores (ex.: refeição sem proteína). */
+    missingFactors?: string[];
     /** Checagem numérica, ex.: sono_horas < 7. */
     metric?: { name: GuidelineMetric; op: '<' | '>'; value: number };
   };
@@ -120,6 +122,8 @@ export interface Guideline {
   maxDaysPerWeek?: number;
   /** Se preenchido, só vale quando a pessoa tem um desses objetivos ativos. Vazio = vale sempre. */
   goalKinds?: GoalKind[];
+  /** Se preenchido, só vale quando a pessoa acompanha uma destas condições no check diário (chave sem acento, ex.: "herpes"). */
+  conditionKeys?: string[];
   /** Por que o hábito registrado não combina com a referência. */
   why: string;
   /** O que fazer no lugar (orientação prática). */
@@ -130,4 +134,16 @@ export interface Guideline {
   origin: 'base' | 'usuario' | 'importada';
   active: boolean;
   createdAt: number;
+}
+
+/** Medidas pessoais digitadas pela pessoa (ficam só no aparelho, em settings 'perfil'). */
+export interface Profile {
+  idade?: number;
+  sexo?: 'F' | 'M' | 'outro';
+  alturaM?: number;
+  pesoKg?: number;
+  gorduraPct?: number;
+  cinturaCm?: number;
+  quadrilCm?: number;
+  atualizadoEm?: number;
 }
