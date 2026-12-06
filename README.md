@@ -1,5 +1,3 @@
-# DiarioSaude
-
 ![Diário de Saúde: fale do seu dia, o app registra, cruza os dados e orienta hábitos mais saudáveis](public/thumbnail.png)
 
 Aplicativo que acompanha os registros diários da pessoa para manter seus objetivos alinhados.
