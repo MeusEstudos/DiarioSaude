@@ -13,7 +13,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false, // registramos manualmente em src/pwa.ts
-      includeAssets: ['icons/*.svg', 'icons/*.png', 'badges/*.svg'],
+      includeAssets: ['icons/*.svg', 'icons/*.png'],
       manifest: {
         name: 'Diário de Saúde',
         short_name: 'Saúde',

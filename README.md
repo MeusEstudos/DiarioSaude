@@ -1,6 +1,6 @@
 ![Diário de Saúde: fale do seu dia, o app registra, cruza os dados e orienta hábitos mais saudáveis](public/thumbnail.png)
 
-[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![Licença CC BY-NC-SA 4.0](assets/selos/licenca-cc-by-nc-sa-4.0.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Aplicativo que acompanha os registros diários da pessoa para manter seus objetivos alinhados.
 
@@ -89,7 +89,8 @@ microfone ─► src/audio/handsfree.ts (escuta contínua, 16 kHz mono)
 ```
 .github/workflows/  ci.yml (testes e build em cada PR), deploy.yml (publica no GitHub Pages a cada push na main)
 docs/               documentação de apoio; docs/assets/thumbnail.html é a fonte da imagem de compartilhamento
-public/             arquivos copiados como estão: thumbnail.png, icons/ (SVG e PNG do app instalado) e badges/ (badge da licença do rodapé)
+assets/selos/       selo da licença (usado no README e no rodapé do app)
+public/             arquivos copiados como estão: thumbnail.png e icons/ (SVG e PNG do app instalado)
 index.html          página base, tags de compartilhamento (og:*) e ícones
 vite.config.ts      caminho base, manifest do PWA e regras do Service Worker (Workbox)
 src/
@@ -158,7 +159,7 @@ Depois de qualquer mudança, rode `npm test` e `npm run build`. Se os dois passa
 | Mudar cores e visual | Variáveis no topo de `src/styles.css` (claro e escuro). |
 | Mudar nome, ícones ou cor do app instalado | `manifest` em `vite.config.ts` e arquivos em `public/icons/`. |
 | Mudar o texto do aviso de dados | `src/components/DataLocation.tsx` e o aviso no topo deste README (mantenha os dois iguais). |
-| Mudar o rodapé ou a licença | `src/components/Footer.tsx`, `public/badges/`, a seção [Licença](#licença), o arquivo `LICENSE.md` e o campo `license` do `package.json`. |
+| Mudar o rodapé ou a licença | `src/components/Footer.tsx`, `assets/selos/`, a seção [Licença](#licença), o arquivo `LICENSE.md` e o campo `license` do `package.json`. |
 
 ## Publicação no GitHub Pages
 
@@ -196,4 +197,4 @@ Consulte o arquivo [LICENSE](./LICENSE.md) ou o [texto oficial da licença](http
 
 As bibliotecas e o modelo Whisper usados pelo app seguem as suas próprias licenças.
 
-O rodapé de todas as telas do app mostra o badge da licença (que leva ao texto da licença) seguido de "© 2026 Desenvolvido por Marina Micas Jardim." (`src/components/Footer.tsx`; o badge é o arquivo local `public/badges/cc-by-nc-sa-4.0.svg`, para aparecer também offline).
+O rodapé de todas as telas do app mostra "© 2026 Desenvolvido por Marina Micas Jardim." e, na linha de baixo, o selo da licença, que leva ao texto da licença (`src/components/Footer.tsx`). O selo é o arquivo `assets/selos/licenca-cc-by-nc-sa-4.0.svg`, o mesmo usado no topo deste README; o Vite o empacota junto com o app, então ele aparece também offline.
