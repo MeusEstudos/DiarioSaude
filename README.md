@@ -158,7 +158,7 @@ Depois de qualquer mudança, rode `npm test` e `npm run build`. Se os dois passa
 | Mudar cores e visual | Variáveis no topo de `src/styles.css` (claro e escuro). |
 | Mudar nome, ícones ou cor do app instalado | `manifest` em `vite.config.ts` e arquivos em `public/icons/`. |
 | Mudar o texto do aviso de dados | `src/components/DataLocation.tsx` e o aviso no topo deste README (mantenha os dois iguais). |
-| Mudar o rodapé | `src/components/Footer.tsx` e a seção [Direitos autorais](#direitos-autorais). |
+| Mudar o rodapé ou o aviso de direitos | `src/components/Footer.tsx`, a seção [Direitos autorais](#direitos-autorais) e o arquivo `LICENSE`. |
 
 ## Publicação no GitHub Pages
 
@@ -186,3 +186,5 @@ Nenhum dado de saúde nem áudio sai do aparelho; o áudio nem é gravado. A esc
 Todos os direitos reservados © [Marina Micas Jardim](https://www.linkedin.com/in/marinamicas/) 2026
 
 A mesma frase aparece no rodapé de todas as telas do app (`src/components/Footer.tsx`).
+
+Este projeto **não tem licença de uso livre**: o código está visível, mas copiar, modificar, distribuir ou usar sem autorização por escrito da autora não é permitido. Veja o arquivo [LICENSE](LICENSE). As bibliotecas e o modelo Whisper usados pelo app seguem as suas próprias licenças.

@@ -1,6 +1,8 @@
 {
   "name": "diario-saude",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "Marina Micas Jardim (https://www.linkedin.com/in/marinamicas/)",
   "version": "0.1.0",
   "type": "module",
   "description": "PWA offline-first de diário de saúde por voz sem toque, com um único modelo local (Whisper Base) e check diário de condições.",
