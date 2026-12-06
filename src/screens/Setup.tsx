@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import ProgressBar from '../components/ProgressBar';
 import DataLocation from '../components/DataLocation';
+import Footer from '../components/Footer';
 import { STT_MODEL, hasWebGPU } from '../ai/models';
 import { requestPersistentStorage, setSetting, storageEstimate } from '../db/db';
 import type { ModelsState } from '../useModels';
@@ -100,6 +101,7 @@ export default function Setup({ models }: { models: ModelsState }) {
           {step === 'baixando' && <p className="muted small">Pode deixar o app aberto. O download continua de onde parou se cair a conexão.</p>}
         </section>
       )}
+      <Footer />
     </div>
   );
 }

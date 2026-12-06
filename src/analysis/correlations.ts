@@ -9,8 +9,8 @@ import { display } from '../ai/extract';
  * contra a frequência nos demais dias. O "lift" = P(fator | antes do sintoma)
  * / P(fator | dias sem sintoma). Lift alto + suporte mínimo = possível gatilho.
  *
- * Não é diagnóstico: o app apresenta como "possível relação" e o LLM local
- * só redige a explicação a partir destes números (não inventa correlações).
+ * Não é diagnóstico: o app apresenta como "possível relação", e o texto da
+ * aba Insights é montado só a partir destes números.
  */
 
 export interface Trigger {

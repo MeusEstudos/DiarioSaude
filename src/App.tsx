@@ -12,6 +12,7 @@ import Goals from './screens/Goals';
 import Guide from './screens/Guide';
 import { ensureSeedGuidelines } from './db/guidelines';
 import BottomNav, { type Tab } from './components/BottomNav';
+import Footer from './components/Footer';
 
 export default function App() {
   const setupDone = useLiveQuery(async () => (await db.settings.get('setupDone'))?.value === true, [], undefined);
@@ -48,6 +49,7 @@ export default function App() {
         {tab === 'insights' && <Insights />}
         {tab === 'objetivos' && <Goals />}
         {tab === 'guia' && <Guide />}
+        <Footer />
       </main>
       <BottomNav tab={tab} onChange={setTab} />
     </div>

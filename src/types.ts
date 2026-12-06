@@ -22,6 +22,7 @@ export interface Entry {
   /** Chaves normalizadas usadas nas correlações, ex.: "food:cafe", "symptom:dor de cabeca". */
   factors: string[];
   photoIds: string[];
+  /** Quem estruturou o relato. Hoje é sempre 'regras'; 'llm' só aparece em registros antigos, da época do LLM opcional. */
   extractedBy: 'regras' | 'llm';
 }
 

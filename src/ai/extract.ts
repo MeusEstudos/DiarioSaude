@@ -179,29 +179,6 @@ export function toFactors(d: Extraction): string[] {
   return [...f];
 }
 
-/** Junta duas extrações (regras + LLM), sem duplicar itens. */
-export function mergeExtractions(a: Extraction, b: Partial<Extraction>): Extraction {
-  const uniq = <T>(arr: T[], key: (x: T) => string) => {
-    const seen = new Set<string>();
-    return arr.filter((x) => {
-      const k = normalize(key(x));
-      if (seen.has(k)) return false;
-      seen.add(k);
-      return true;
-    });
-  };
-  return {
-    foods: uniq([...a.foods, ...(b.foods ?? [])], (x) => x),
-    symptoms: uniq([...a.symptoms, ...(b.symptoms ?? [])], (x) => x.name),
-    moods: uniq([...a.moods, ...(b.moods ?? [])], (x) => x),
-    activities: uniq([...a.activities, ...(b.activities ?? [])], (x) => x.name),
-    sleep: a.sleep ?? b.sleep,
-    waterLiters: a.waterLiters ?? b.waterLiters,
-    weightKg: a.weightKg ?? b.weightKg,
-    notes: b.notes ?? a.notes,
-  };
-}
-
 /** Rótulos com acento para exibição (as chaves internas ficam sem acento). */
 const DISPLAY: Record<string, string> = {
   cafe: 'café', alcool: 'álcool', 'dor de cabeca': 'dor de cabeça', cansaco: 'cansaço', nausea: 'náusea',

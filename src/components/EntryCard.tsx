@@ -61,6 +61,6 @@ export default function EntryCard({ entry }: { entry: Entry }) {
 }
 
 function confirmDelete(id: string) {
-  // Confirmação simples; trocar por diálogo próprio na fase de polimento.
+  // Confirmação nativa do navegador antes de apagar (não dá para desfazer).
   if (window.confirm('Apagar este registro?')) deleteEntry(id);
 }

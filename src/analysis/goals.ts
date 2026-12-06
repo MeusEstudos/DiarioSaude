@@ -21,9 +21,8 @@ function activeDays(entries: Entry[]) {
 }
 
 /**
- * Avaliação por regras de cada objetivo (camada determinística). O LLM local
- * pode depois reescrever o texto de forma mais humana, mas os números e as
- * recomendações base vêm daqui.
+ * Avaliação por regras de cada objetivo (camada determinística): os números,
+ * o resumo e a recomendação mostrados na aba Insights vêm daqui.
  */
 export function evaluateGoal(goal: Goal, all: Entry[], now = Date.now()): GoalStatus {
   const last7 = inLast(all, 7, now);
