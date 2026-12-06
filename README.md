@@ -1,5 +1,7 @@
 ![Diário de Saúde: fale do seu dia, o app registra, cruza os dados e orienta hábitos mais saudáveis](public/thumbnail.png)
 
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
 Aplicativo que acompanha os registros diários da pessoa para manter seus objetivos alinhados.
 
 **Abrir o app:** https://meusestudos.github.io/DiarioSaude/
@@ -23,7 +25,7 @@ Aplicativo que acompanha os registros diários da pessoa para manter seus objeti
 - [Publicação no GitHub Pages](#publicação-no-github-pages)
 - [Imagem de compartilhamento (thumbnail)](#imagem-de-compartilhamento-thumbnail)
 - [Privacidade](#privacidade)
-- [Direitos autorais](#direitos-autorais)
+- [Licença](#licença)
 
 Documentos de apoio:
 
@@ -87,7 +89,7 @@ microfone ─► src/audio/handsfree.ts (escuta contínua, 16 kHz mono)
 ```
 .github/workflows/  ci.yml (testes e build em cada PR), deploy.yml (publica no GitHub Pages a cada push na main)
 docs/               documentação de apoio; docs/assets/thumbnail.html é a fonte da imagem de compartilhamento
-public/             arquivos copiados como estão: thumbnail.png e icons/ (SVG e PNG do app instalado)
+public/             arquivos copiados como estão: thumbnail.png, icons/ (SVG e PNG do app instalado) e badges/ (badge da licença do rodapé)
 index.html          página base, tags de compartilhamento (og:*) e ícones
 vite.config.ts      caminho base, manifest do PWA e regras do Service Worker (Workbox)
 src/
@@ -156,7 +158,7 @@ Depois de qualquer mudança, rode `npm test` e `npm run build`. Se os dois passa
 | Mudar cores e visual | Variáveis no topo de `src/styles.css` (claro e escuro). |
 | Mudar nome, ícones ou cor do app instalado | `manifest` em `vite.config.ts` e arquivos em `public/icons/`. |
 | Mudar o texto do aviso de dados | `src/components/DataLocation.tsx` e o aviso no topo deste README (mantenha os dois iguais). |
-| Mudar o rodapé ou o aviso de direitos | `src/components/Footer.tsx`, a seção [Direitos autorais](#direitos-autorais) e o arquivo `LICENSE`. |
+| Mudar o rodapé ou a licença | `src/components/Footer.tsx`, `public/badges/`, a seção [Licença](#licença), o arquivo `LICENSE.md` e o campo `license` do `package.json`. |
 
 ## Publicação no GitHub Pages
 
@@ -179,10 +181,19 @@ A imagem `public/thumbnail.png` (1280×640, PNG) aparece no topo deste README, a
 
 Nenhum dado de saúde nem áudio sai do aparelho; o áudio nem é gravado. A escuta só acontece com o app aberto na tela e pode ser pausada a qualquer momento. A internet só é usada uma vez, para baixar o app e o modelo de voz. As correlações e orientações são observações e conteúdo educativo a partir dos seus registros e das suas referências, não diagnóstico; o app não substitui orientação médica.
 
-## Direitos autorais
+## Licença
 
-Todos os direitos reservados © [Marina Micas Jardim](https://www.linkedin.com/in/marinamicas/) 2026
+Copyright © 2026 Marina Micas Jardim | marinamicas
 
-A mesma frase aparece no rodapé de todas as telas do app (`src/components/Footer.tsx`).
+Este projeto está licenciado sob a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
 
-Este projeto **não tem licença de uso livre**: o código está visível, mas copiar, modificar, distribuir ou usar sem autorização por escrito da autora não é permitido. Veja o arquivo [LICENSE](LICENSE). As bibliotecas e o modelo Whisper usados pelo app seguem as suas próprias licenças.
+- ✅ **Compartilhar e adaptar:** você pode copiar, redistribuir e criar modificações a partir deste código.
+- 📌 **Dar os devidos créditos:** atribua a autoria a Marina Micas Jardim | marinamicas, indique se houve alterações e inclua um link para https://github.com/meusestudos/DiarioSaude.
+- 🚫 **Uso não comercial:** não é permitido usar este material ou suas modificações para fins comerciais.
+- 🔄 **Compartilha igual:** modificações devem ser distribuídas sob esta mesma licença.
+
+Consulte o arquivo [LICENSE](./LICENSE.md) ou o [texto oficial da licença](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
+
+As bibliotecas e o modelo Whisper usados pelo app seguem as suas próprias licenças.
+
+O rodapé de todas as telas do app mostra o badge da licença (que leva ao texto da licença) seguido de "© 2026 Desenvolvido por Marina Micas Jardim." (`src/components/Footer.tsx`; o badge é o arquivo local `public/badges/cc-by-nc-sa-4.0.svg`, para aparecer também offline).
